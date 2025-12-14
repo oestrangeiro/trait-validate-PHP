@@ -220,22 +220,6 @@ trait Validate {
         return true;
     }
 
-    // Método que verifica se o usuário enviou uma imagem
-    public function useDefaultPfp($profilePicture): bool {
-
-        $useDefaultProfilePicture = false;
-
-        // Checa se o usuário enviou uma imagem personalizada ou não na criação da conta
-        if(!$profilePicture || $profilePicture->getError()){
-            // Caso ele não tenha enviado uma imagem própria,
-            // acabo usando uma imagem padrão
-            $useDefaultProfilePicture = true;
-        }
-        // Se não tiver mandado a imagem: retorna 1
-        // Se tiver mandado, retorna 0
-        return $useDefaultProfilePicture;
-    }
-
     // Sanitizando CNPJ alfanumerico
     public function sanitizeCNPJ(string $cnpj): string {
 
